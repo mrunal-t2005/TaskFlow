@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: #080b14;
+  --color-surface: #0b101d;
+  --color-card: #0f1526;
+  --color-card-hover: #141c31;
+  --color-border-subtle: #1e293b;
+  --color-border-strong: #334155;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-violet-soft: #a78bfa;
+  --color-accent-cyan: #06b6d4;
+  --color-accent-cyan-soft: #22d3ee;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+    color: #f1f5f9;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(ellipse 65% 45% at 15% -10%, rgba(139, 92, 246, 0.14), transparent 70%),
+      radial-gradient(ellipse 55% 40% at 88% -5%, rgba(6, 182, 212, 0.11), transparent 70%);
+    background-attachment: fixed;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Subtle dark scrollbars for developer-tool feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080b14;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-card {
+  background-color: rgba(15, 21, 38, 0.85);
+  border: 1px solid rgba(30, 41, 59, 0.9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+}
+
+.tf-card-interactive {
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.tf-card-interactive:hover {
+  border-color: rgba(51, 65, 85, 0.95);
+  background-color: rgba(20, 28, 49, 0.9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 14px 34px -18px rgba(0, 0, 0, 0.8);
 }
