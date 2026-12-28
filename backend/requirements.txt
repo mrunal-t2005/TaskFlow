@@ -1,18 +1,21 @@
 # TaskFlow Backend Dependencies
-# Core dependencies for the planned Python 3.12+ / FastAPI backend.
-# Exact versions should be pinned in a lockfile once the virtual environment
-# and application runtime are initialized in a later milestone.
-#
-# Do not install dependencies during M1.1 (Repository Foundation).
+# Core dependencies for the Python 3.12+ / FastAPI backend.
 
+# Runtime dependencies (Milestone 1.3)
 fastapi
 uvicorn[standard]
 pydantic
+python-dotenv
+
+# Reserved from repository foundation (to be used in later milestones)
 sqlalchemy
+
+# Testing dependencies (Milestone 1.3)
+pytest
+httpx
 
 # Planned for future milestones:
 # - PostgreSQL driver (e.g., psycopg[binary] or asyncpg)
 # - Database migrations (alembic)
 # - Task queue & broker client (celery, redis)
-# - Settings management (pydantic-settings)
-# - Testing & quality tools (pytest, httpx, ruff)
+# - Quality tools (ruff)
